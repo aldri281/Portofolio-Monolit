@@ -6,8 +6,6 @@ Dokumen ini merangkum hasil akhir dari proyek pembuatan website portofolio serta
 
 ## 1. Final Screenshots
 
-*(Catatan: Bagian ini merupakan *placeholder* (tempat penampung). Silakan ganti URL gambar di bawah ini dengan *screenshot* asli dari aplikasi setelah Anda memublikasikannya).*
-
 ### A. Publik: Hero Section
 *(Menampilkan perkenalan utama dengan ilustrasi kode dan data)*
 ![Hero Section](./images/screenshot-hero.png)
