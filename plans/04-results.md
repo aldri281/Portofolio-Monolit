@@ -19,6 +19,7 @@ Dokumen ini merangkum hasil akhir dari proyek pembuatan website portofolio serta
 ### C. Publik: Technical Toolbox
 *(Menampilkan keahlian database, bahasa pemrograman, dan tools lainnya)*
 ![Technical Toolbox](./images/screenshot-skills.png)
+![Certificates & Training](./images/screenshot-certificates.png)
 
 ### D. Admin: Dashboard & Manajemen Konten
 *(Menampilkan halaman internal untuk menambah/mengedit proyek, sertifikat, dan pengaturan situs)*
