@@ -38,22 +38,29 @@ Setiap proyek akan ditampilkan dengan diagram alir data yang jelas untuk menunju
 * **Languages**: Python (Pandas), SQL, R Studio.
 * **Tools**: Docker, Redis (Queue logic), ArcGIS Pro, QGIS.
 
+### D. Certificates & Training
+* Menampilkan daftar sertifikasi profesional dan pelatihan yang mendukung peran teknis.
+
+### E. Dynamic Admin Dashboard & Site Settings
+* Panel admin (dilindungi autentikasi) untuk melakukan manajemen data (CRUD) pada Projects, Skills, dan Certificates.
+* **Site Settings**: Fitur untuk mengubah teks global situs (seperti teks di Hero Section, Footer, dll) langsung dari dashboard tanpa perlu melakukan *re-deployment* kode.
+
 ---
 
 ## 4. Persyaratan Non-Fungsional (Tech Stack)
 
-Arsitektur ini menggabungkan teknologi utama dari **Sigesit Juara** dengan infrastruktur yang dapat di-deploy secara gratis.
+Arsitektur aplikasi ini berevolusi menjadi pendekatan **Monolitik** untuk menyederhanakan *development* dan *deployment* secara terpusat dalam satu repository.
 
-### A. Development Stack (Sesuai Sigesit Juara)
-* **Frontend**: **Vue.js / Nuxt** (Untuk antarmuka reaktif dan ramah SEO).
-* **Backend**: **Laravel (REST API)** untuk pengelolaan metadata proyek dan konten.
-* **Security**: Autentikasi API menggunakan **Laravel Sanctum**.
+### A. Development Stack (Arsitektur Monolitik)
+* **Backend Framework**: **Laravel 11** untuk pengelolaan logika bisnis, routing, dan database.
+* **Frontend Framework**: **Vue.js 3** yang dihubungkan ke backend menggunakan **Inertia.js** (Server-driven SPA). Pendekatan ini menghilangkan keharusan membuat REST API yang kompleks.
+* **Styling**: **Tailwind CSS**.
+* **Security**: Autentikasi bawaan Laravel (Session/Sanctum) yang langsung terintegrasi dengan sisi klien.
 
-### B. Deployment & Infrastructure (Free Tier Strategy)
-* **Frontend Hosting**: **Vercel** (Gratis untuk aplikasi Nuxt/Vue).
-* **Backend Hosting**: **Render** (Free Tier untuk hosting Laravel API).
-* **Database**: **Supabase**.
-* **File Storage**: **Supabase Storage** (Untuk menyimpan aset gambar diagram arsitektur secara gratis).
+### B. Deployment & Infrastructure (Serverless Strategy)
+* **Fullstack Hosting**: **Vercel** (Aplikasi monolitik Laravel dijalankan secara *serverless* menggunakan `vercel-php`, dengan penyesuaian folder `/tmp` untuk kebutuhan *read-only filesystem*).
+* **Database**: **Supabase** (PostgreSQL).
+* **File Storage**: **Supabase Storage** / Local Environment (Untuk menyimpan aset gambar diagram arsitektur secara gratis).
 
 ---
 
