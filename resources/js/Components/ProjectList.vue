@@ -387,10 +387,13 @@ const handleTouchStart = (e: TouchEvent) => {
   }
 
   // Double tap detection
-  if (now - lightbox.value.lastTap < 300 && e.touches.length === 1) {
+  if (now - lightbox.value.lastTap < 350 && e.touches.length === 1) {
+    if (e.cancelable) e.preventDefault();
     handleDoubleClick();
+    lightbox.value.lastTap = 0; // Reset after successful double tap
+  } else {
+    lightbox.value.lastTap = now;
   }
-  lightbox.value.lastTap = now;
 
   if (e.touches.length === 2) {
     // Start Pinch
