@@ -18,7 +18,21 @@ $app = Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
-        //
+        if (isset($_ENV['VERCEL']) || isset($_SERVER['VERCEL'])) {
+            $exceptions->reportable(function (\Throwable $e) {
+                $frames = array_slice(explode("\n", $e->getTraceAsString()), 0, 8);
+                error_log(sprintf(
+                    "[EXCEPTION] %s: %s at %s:%d\n%s",
+                    get_class($e),
+                    $e->getMessage(),
+                    $e->getFile(),
+                    $e->getLine(),
+                    implode("\n", $frames)
+                ));
+
+                return false;
+            });
+        }
     })->create();
 
 // Allow overriding storage path via env (e.g. /tmp on Vercel)
