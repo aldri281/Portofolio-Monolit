@@ -12,8 +12,10 @@ use App\Http\Controllers\SiteSettingController;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 // Admin Auth Routes
-Route::get('/admin/login', [AuthController::class, 'showLogin'])->name('login');
-Route::post('/admin/login', [AuthController::class, 'login']);
+Route::middleware('guest')->group(function () {
+    Route::get('/admin/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/admin/login', [AuthController::class, 'login']);
+});
 
 // Admin Protected Routes
 Route::middleware(['auth'])->prefix('admin')->group(function () {

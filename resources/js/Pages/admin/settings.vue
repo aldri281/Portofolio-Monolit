@@ -35,6 +35,10 @@
             <label class="text-xs font-semibold uppercase tracking-widest text-slate-500">Hero Title (HTML allowed)</label>
             <textarea v-model="form.hero_title" rows="3" v-bind="inputClass" class="resize-y font-mono text-xs leading-relaxed max-h-40 min-h-[5rem]"></textarea>
           </div>
+          <div class="space-y-1 md:col-span-2">
+            <label class="text-xs font-semibold uppercase tracking-widest text-slate-500">Hero Bio (Profile)</label>
+            <textarea v-model="bio" rows="3" v-bind="inputClass" placeholder="Short bio displayed under Hero Title..." class="resize-y leading-relaxed max-h-48 min-h-[5rem]"></textarea>
+          </div>
           <div class="space-y-1">
             <label class="text-xs font-semibold uppercase tracking-widest text-slate-500">Hero Icon 1</label>
             <input v-model="form.hero_icon_1" type="text" v-bind="inputClass" />
@@ -150,6 +154,10 @@ import AdminLayout from '@/Layouts/AdminLayout.vue'
 
 defineOptions({ layout: AdminLayout })
 
+const props = defineProps({
+  profile: Object
+})
+
 const page = usePage()
 const saving = ref(false)
 const pending = false
@@ -159,6 +167,7 @@ const inputClass = {
 }
 
 const form = ref({})
+const bio = ref('')
 
 // Initialize form from props
 watch(() => page.props.settings, (newSettings) => {
@@ -167,9 +176,13 @@ watch(() => page.props.settings, (newSettings) => {
   }
 }, { immediate: true, deep: true })
 
+watch(() => props.profile?.bio, (newBio) => {
+  bio.value = newBio ?? ''
+}, { immediate: true })
+
 const saveSettings = () => {
   saving.value = true
-  router.post('/admin/settings', { settings: form.value }, {
+  router.post('/admin/settings', { settings: form.value, bio: bio.value }, {
     onSuccess: () => {
       alert('Settings saved successfully!')
     },

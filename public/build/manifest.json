@@ -1,14 +1,14 @@
 {
-  "_AdminLayout-DMkxMy3U.js": {
-    "file": "assets/AdminLayout-DMkxMy3U.js",
+  "_AdminLayout-CSoD6MSz.js": {
+    "file": "assets/AdminLayout-CSoD6MSz.js",
     "name": "AdminLayout",
     "imports": [
       "resources/js/app.js",
-      "_Toast-D6FKNUTm.js"
+      "_Toast-CsItJnV8.js"
     ]
   },
-  "_ProjectForm.vue_vue_type_script_setup_true_lang-C1TGXrlP.js": {
-    "file": "assets/ProjectForm.vue_vue_type_script_setup_true_lang-C1TGXrlP.js",
+  "_ProjectForm.vue_vue_type_script_setup_true_lang-iLev-Qn-.js": {
+    "file": "assets/ProjectForm.vue_vue_type_script_setup_true_lang-iLev-Qn-.js",
     "name": "ProjectForm.vue_vue_type_script_setup_true_lang",
     "imports": [
       "resources/js/app.js"
@@ -18,8 +18,8 @@
     "file": "assets/Toast-C8vuTsnY.css",
     "src": "_Toast-!~{00c}~.js"
   },
-  "_Toast-D6FKNUTm.js": {
-    "file": "assets/Toast-D6FKNUTm.js",
+  "_Toast-CsItJnV8.js": {
+    "file": "assets/Toast-CsItJnV8.js",
     "name": "Toast",
     "imports": [
       "resources/js/app.js"
@@ -34,98 +34,98 @@
     "isEntry": true
   },
   "resources/js/Pages/admin/certificates/index.vue": {
-    "file": "assets/index-BdUkcyFE.js",
+    "file": "assets/index-C91Jxmo5.js",
     "name": "index",
     "src": "resources/js/Pages/admin/certificates/index.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_AdminLayout-DMkxMy3U.js",
-      "_Toast-D6FKNUTm.js"
+      "_AdminLayout-CSoD6MSz.js",
+      "_Toast-CsItJnV8.js"
     ]
   },
   "resources/js/Pages/admin/login.vue": {
-    "file": "assets/login-7qXztxFq.js",
+    "file": "assets/login-CSkGhVKe.js",
     "name": "login",
     "src": "resources/js/Pages/admin/login.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_Toast-D6FKNUTm.js"
+      "_Toast-CsItJnV8.js"
     ]
   },
   "resources/js/Pages/admin/projects/create.vue": {
-    "file": "assets/create-CztcY1bp.js",
+    "file": "assets/create-BgY6Nj_w.js",
     "name": "create",
     "src": "resources/js/Pages/admin/projects/create.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_ProjectForm.vue_vue_type_script_setup_true_lang-C1TGXrlP.js",
-      "_AdminLayout-DMkxMy3U.js",
-      "_Toast-D6FKNUTm.js"
+      "_ProjectForm.vue_vue_type_script_setup_true_lang-iLev-Qn-.js",
+      "_AdminLayout-CSoD6MSz.js",
+      "_Toast-CsItJnV8.js"
     ]
   },
   "resources/js/Pages/admin/projects/edit.vue": {
-    "file": "assets/edit-CLSHbWQP.js",
+    "file": "assets/edit-D37vbwS0.js",
     "name": "edit",
     "src": "resources/js/Pages/admin/projects/edit.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_ProjectForm.vue_vue_type_script_setup_true_lang-C1TGXrlP.js",
-      "_AdminLayout-DMkxMy3U.js",
-      "_Toast-D6FKNUTm.js"
+      "_ProjectForm.vue_vue_type_script_setup_true_lang-iLev-Qn-.js",
+      "_AdminLayout-CSoD6MSz.js",
+      "_Toast-CsItJnV8.js"
     ]
   },
   "resources/js/Pages/admin/projects/index.vue": {
-    "file": "assets/index-Wjy0ermF.js",
+    "file": "assets/index-zYlUR-hl.js",
     "name": "index",
     "src": "resources/js/Pages/admin/projects/index.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_AdminLayout-DMkxMy3U.js",
-      "_Toast-D6FKNUTm.js"
+      "_AdminLayout-CSoD6MSz.js",
+      "_Toast-CsItJnV8.js"
     ]
   },
   "resources/js/Pages/admin/settings.vue": {
-    "file": "assets/settings-Wq-_UoIL.js",
+    "file": "assets/settings-sfTRylKz.js",
     "name": "settings",
     "src": "resources/js/Pages/admin/settings.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_AdminLayout-DMkxMy3U.js",
-      "_Toast-D6FKNUTm.js"
+      "_AdminLayout-CSoD6MSz.js",
+      "_Toast-CsItJnV8.js"
     ]
   },
   "resources/js/Pages/admin/skills/index.vue": {
-    "file": "assets/index-CIj3SIXB.js",
+    "file": "assets/index-DKAihPwM.js",
     "name": "index",
     "src": "resources/js/Pages/admin/skills/index.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_AdminLayout-DMkxMy3U.js",
-      "_Toast-D6FKNUTm.js"
+      "_AdminLayout-CSoD6MSz.js",
+      "_Toast-CsItJnV8.js"
     ]
   },
   "resources/js/Pages/index.vue": {
-    "file": "assets/index-CQqcTvaj.js",
+    "file": "assets/index-BDsrHT5O.js",
     "name": "index",
     "src": "resources/js/Pages/index.vue",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.js",
-      "_Toast-D6FKNUTm.js"
+      "_Toast-CsItJnV8.js"
     ],
     "css": [
       "assets/index-B_T9j2uo.css"
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-BUbFHlHJ.js",
+    "file": "assets/app-CABiPBay.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,

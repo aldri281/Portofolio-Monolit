@@ -38,14 +38,13 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'auth' => [
-                'user' => $request->user(),
+                'user' => fn () => $request->user()?->only(['id', 'name', 'email']),
             ],
             'flash' => [
                 'success' => fn () => $request->session()->get('success'),
                 'error' => fn () => $request->session()->get('error'),
             ],
-            'settings' => \App\Models\SiteSetting::all()->pluck('value', 'key')->toArray(),
-            'profile' => \App\Models\Profile::first(),
+            'settings' => fn () => \App\Models\SiteSetting::query()->pluck('value', 'key')->all(),
         ];
     }
 }

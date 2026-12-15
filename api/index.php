@@ -2,7 +2,7 @@
 
 // Suppress deprecated notices from vendor/framework files in production
 error_reporting(E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED);
-ini_set('display_errors', 1);
+ini_set('display_errors', '0');
 
 // Force LOG_CHANNEL to stderr for Vercel
 $_ENV['LOG_CHANNEL'] = 'stderr';
@@ -19,10 +19,14 @@ $dirs = [
     $storagePath . '/bootstrap/cache',
 ];
 foreach ($dirs as $dir) {
-    if (!is_dir($dir)) {
-        if (!mkdir($dir, 0755, true)) {
-            die("Failed to create storage directory: $dir");
+    if (!is_dir($dir) && !@mkdir($dir, 0755, true) && !is_dir($dir)) {
+        error_log("Failed to create storage directory: {$dir}");
+        if (!headers_sent()) {
+            http_response_code(500);
+            header('Content-Type: text/html; charset=UTF-8');
         }
+        echo '<h1>Internal Server Error</h1>';
+        exit(1);
     }
 }
 
@@ -41,7 +45,10 @@ $_ENV['APP_EVENTS_CACHE'] = $cachePath . '/events.php';
 try {
     require __DIR__ . '/../public/index.php';
 } catch (\Throwable $e) {
-    // If you need to debug later, you can re-enable detailed output here
-    error_log($e->getMessage());
-    echo "<h1>Internal Server Error</h1>";
+    error_log((string) $e);
+    if (!headers_sent()) {
+        http_response_code(500);
+        header('Content-Type: text/html; charset=UTF-8');
+    }
+    echo '<h1>Internal Server Error</h1>';
 }
