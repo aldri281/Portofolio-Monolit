@@ -10,6 +10,7 @@ use App\Models\Skill;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia as Assert;
+use PDO;
 use Tests\TestCase;
 
 class PublicPortfolioTest extends TestCase
@@ -85,5 +86,17 @@ class PublicPortfolioTest extends TestCase
                 ->missing('auth.user.created_at')
                 ->missing('auth.user.updated_at')
             );
+    }
+
+    public function test_pgsql_connection_enables_emulate_prepares_for_transaction_pooler(): void
+    {
+        if (!extension_loaded('pdo_pgsql')) {
+            $this->markTestSkipped('pdo_pgsql extension is not loaded.');
+        }
+
+        $options = config('database.connections.pgsql.options');
+
+        $this->assertIsArray($options);
+        $this->assertTrue($options[PDO::ATTR_EMULATE_PREPARES]);
     }
 }
